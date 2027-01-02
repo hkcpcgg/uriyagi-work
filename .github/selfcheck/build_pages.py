@@ -377,6 +377,12 @@ for _cf in sorted(glob.glob(os.path.join(ROOT, 'card', 'C-*', 'index.html'))):
     if 'noindex' not in open(_cf, encoding='utf-8').read(): urls += [(SITE + '/card/%s/' % os.path.basename(os.path.dirname(_cf)), '0.7')]
 for _hf in sorted(glob.glob(os.path.join(ROOT, 'home', 'C-*', 'index.html'))):  # 261123 모바일 홈페이지
     if 'noindex' not in open(_hf, encoding='utf-8').read(): urls += [(SITE + '/home/%s/' % os.path.basename(os.path.dirname(_hf)), '0.8')]  # 약관 · 처리방침(261120 시행) — 다시 돌려도 빠지지 않게
+# ★270102 6번 마케창 — 모바일 홈페이지 입구도 검색에 냄 · 두 입구의 업종별 그림을 그림 줄로(대표 1/2 17:51 · 20:44)
+urls += [(SITE + '/home/', '0.8')]
+from urllib.parse import quote as _q
+for _pg in ('home', 'card/my'):
+    _dir = _pg.split('/')[0] + '/img'
+    ROOM_IMGS[SITE + '/' + _pg + '/'] = [SITE + '/' + _dir + '/' + _q(os.path.basename(x)) for x in sorted(glob.glob(os.path.join(ROOT, _dir, '사랑흐름-*.jpg')))]
 # ★261219 총괄 — 견본 · 안내 화면(실수 목록 46 · 우리-1218-21 ②)도 다시 돌릴 때 빠지지 않게: noindex 없는 것만
 for _pat in ['card/sample/index.html', 'card/sample/*/index.html', 'card/sample/*/*/index.html', 'card/tier/index.html', 'home/sample-*/index.html', 'room/sample/index.html']:
     for _sf in sorted(glob.glob(os.path.join(ROOT, _pat))):
